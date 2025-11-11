@@ -5,14 +5,18 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.ts",
-    "dev": "tsx watch src/server.ts"
+    "dev": "tsx --watch src/server.ts"
   },
   "keywords": [],
   "author": "Pollyana Valverde",
   "license": "ISC",
   "devDependencies": {
+    "@types/express": "^5.0.5",
     "@types/node": "^20.14.12",
     "tsx": "^4.16.2",
     "typescript": "^5.5.4"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
   }
 }
