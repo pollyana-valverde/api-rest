@@ -1,19 +1,13 @@
 import { Router } from "express";
 import myMiddleware from "../middlewares/my-middleware";
+import { ProdutosController } from "../controllers/produtos-controller";
 
 const produtosRoutes = Router();
+const produtosController = new ProdutosController();
 
-produtosRoutes.get("/", (request, response) => {
-    const { name, price } = request.body;
-
-    return response.status(200).json({ name, price });
-});
+produtosRoutes.get("/", produtosController.index);
 
 // Aplicação do middleware em uma rota específica
-produtosRoutes.post("/", myMiddleware, (request, response) => {
-    const { name, price } = request.body;
-
-    return response.status(201).json({ name, price, user_id: request.user_id });
-});
+produtosRoutes.post("/", myMiddleware, produtosController.create);
 
 export { produtosRoutes };
