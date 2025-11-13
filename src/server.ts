@@ -1,4 +1,6 @@
 import express, {Request, Response, NextFunction} from 'express';
+import { ZodError } from 'zod';
+
 import { routes } from './routes';
 import { AppError } from './utils/app-error';
 
@@ -17,6 +19,14 @@ app.use((error: any, request: Request, response: Response, _: NextFunction) => {
     if (error instanceof AppError) {
         return response.status(error.statusCode).json({
             message: error.message
+        });
+    }
+
+    // Verifica se o erro é uma instância de ZodError
+    if (error instanceof ZodError) {
+        return response.status(400).json({
+            message: 'Validation error',
+            errors: error.format()
         });
     }
 
