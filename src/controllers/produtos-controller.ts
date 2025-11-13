@@ -13,8 +13,13 @@ class ProdutosController {
     create(request: Request, response: Response) {
 
         const produtoSchema = z.object({
-            name: z.string().min(2).max(100),
-            price: z.number().min(0)
+            name: z
+                .string({ required_error: "Name is required" })
+                .min(6, { message: "Name must be 6 or more characters" })
+                .trim(),
+            price: z
+                .number({ required_error: "Price is required" })
+                .positive({ message: "Price must be a positive number" }),
         });
 
         const { name, price } = produtoSchema.parse(request.body);
